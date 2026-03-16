@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Switchify — CALL Scotland Webinar Presentation
+
+A web-based presentation app built for Owen McGirr's CALL Scotland webinar on March 18, 2026.
+
+## About
+
+This is a Next.js presentation app with ElevenLabs text-to-speech narration, built to be accessible and switch-control friendly. Slides auto-advance when narration finishes.
+
+## Stack
+
+- [Next.js](https://nextjs.org/) 16 (App Router)
+- TypeScript
+- Tailwind CSS
+- [ElevenLabs](https://elevenlabs.io/) TTS (Will voice)
+- [qrcode.react](https://github.com/zpao/qrcode.react)
 
 ## Getting Started
 
-First, run the development server:
+1. Clone the repo and install dependencies:
+
+```bash
+npm install
+```
+
+2. Create a `.env.local` file in the root:
+
+```bash
+cp .env.local.example .env.local
+```
+
+3. Add your ElevenLabs API key to `.env.local`:
+
+```
+NEXT_PUBLIC_ELEVENLABS_API_KEY=your_api_key_here
+```
+
+4. Start the dev server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Slide navigation via Next/Previous buttons or arrow keys
+- ElevenLabs narration auto-plays on each slide
+- Auto-advances to the next slide when narration ends
+- YouTube video slide with muted playback and narration overlay
+- QR codes on relevant slides
+- Fullscreen mode
+- Accessible — large click targets, ARIA labels, keyboard navigation
 
-## Learn More
+## Adding Slides
 
-To learn more about Next.js, take a look at the following resources:
+Edit `src/lib/slides.ts`. Each slide supports:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Field | Description |
+|---|---|
+| `type` | `title`, `content`, `video` |
+| `heading` | Slide heading |
+| `bullets` | Array of bullet point strings |
+| `callout` | Highlighted quote at the bottom |
+| `audioText` | Text sent to ElevenLabs for narration |
+| `speakerNotes` | Private notes (hidden from audience) |
+| `videoId` | YouTube video ID (for `type: 'video'`) |
+| `qrUrl` | URL to generate a QR code from |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## About Switchify
 
-## Deploy on Vercel
+Switchify is an Android accessibility app that lets switch users control their phone with physical switches, Bluetooth switches, or camera gestures.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Google Play Store](https://play.google.com/store/apps/details?id=com.enaboapps.switchify)
+- [LinkedIn](https://www.linkedin.com/in/owenmcgirr)
